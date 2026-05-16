@@ -22,5 +22,10 @@ public class TaskRepository
         return tasks.FirstOrDefault(t => t.Id == Id);
     }
 
-    //TODO: Delete Task
+    public void Delete(int Id)
+    {   
+        var task = tasks.FirstOrDefault(t => t.Id == Id);
+        if(task != null)
+            tasks.Remove(task);
+    }
 }

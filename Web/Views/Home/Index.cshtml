@@ -25,6 +25,11 @@
                         <button type="submit">Done</button>
                     </form>
                 }
+                
+                <form method="post" asp-action="DeleteTask" style="display:inline;">
+                    <input type="hidden" name="id" value="@task.Id" />
+                    <button type="submit">Remove</button>
+                </form>
             </li>
         }
     </ul>

@@ -20,7 +20,7 @@ public class TaskService
         {
             List<TaskItem> tasks = GetTasks();
             int newId = tasks.Count > 0? tasks.Max(t => t.Id) + 1: 1;
-            TaskItem newTask = new TaskItem{Id = newId, Title = title, IsComplete = false};
+            TaskItem newTask = new() { Id = newId, Title = title, IsComplete = false};
             repository.Add(newTask);
         }
     }
@@ -31,5 +31,8 @@ public class TaskService
         task?.IsComplete = true;
     }
 
-    //TODO: Delete Task
+    public void DeleteTask(int Id)
+    {
+        repository.Delete(Id);
+    }
 }

@@ -36,7 +36,12 @@ public class HomeController : Controller
         return RedirectToAction("Index");
     }
 
-    //TODO: Delete Task
+    [HttpPost]
+    public IActionResult DeleteTask(int Id)
+    {
+        taskService.DeleteTask(Id);
+        return RedirectToAction("Index");
+    }
 
     public IActionResult Privacy()
     {
